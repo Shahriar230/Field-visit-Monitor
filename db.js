@@ -44,4 +44,23 @@ if(!all('PRAGMA table_info(users)').some(c=>c.name==='active'))db.exec('ALTER TA
 for(const [c,t] of [['phone','TEXT'],['email','TEXT'],['area','TEXT'],['bmdc','TEXT'],['status',"TEXT DEFAULT 'approved'"],['reset_req','INT DEFAULT 0']])
   if(!all('PRAGMA table_info(users)').some(x=>x.name===c))db.exec(`ALTER TABLE users ADD COLUMN ${c} ${t}`);
 db.exec('CREATE UNIQUE INDEX IF NOT EXISTS ux_email ON users(email)');db.exec('CREATE UNIQUE INDEX IF NOT EXISTS ux_phone ON users(phone)');
+
+// One-time administrative password recovery.
+// Set ADMIN_RESET_PASSWORD in the hosting environment, deploy once, then REMOVE
+// that environment variable immediately. Existing application data is untouched.
+const RESET_ADMIN_PASSWORD=process.env.ADMIN_RESET_PASSWORD;
+if(RESET_ADMIN_PASSWORD){
+  if(RESET_ADMIN_PASSWORD.length<8)throw Error('ADMIN_RESET_PASSWORD needs 8+ characters');
+  const s=crypto.randomBytes(16).toString('hex');
+  const existing=get("SELECT id FROM users WHERE role='admin' ORDER BY id LIMIT 1");
+  if(existing){
+    run("UPDATE users SET pass=?,salt=?,active=1,status='approved',reset_req=0 WHERE id=?",
+      hash(RESET_ADMIN_PASSWORD,s),s,existing.id);
+  }else{
+    if(get("SELECT 1 x FROM users WHERE username='admin'"))
+      throw Error("Cannot create admin: username 'admin' is already assigned to another account");
+    run("INSERT INTO users(username,pass,salt,name,role,target,active,status) VALUES('admin',?,?,'ব্যবস্থাপক','admin',0,1,'approved')",
+      hash(RESET_ADMIN_PASSWORD,s),s);
+  }
+}
 module.exports={run,all,get,day,hash};
