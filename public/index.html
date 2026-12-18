@@ -1,0 +1,29 @@
+<!doctype html><html lang="bn"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>ফিল্ড ভিজিট মনিটর</title><link rel="manifest" href="manifest.json"><meta name="theme-color" content="#0b5c63">
+<link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css">
+<style>
+*{box-sizing:border-box}body{margin:0;font-family:"Noto Sans Bengali",system-ui,sans-serif;background:#eef4f4;color:#14282b}
+header{background:#0b5c63;color:#fff;padding:12px 16px;display:flex;justify-content:space-between;align-items:center}
+main{max-width:1100px;margin:auto;padding:12px}section{background:#fff;border-radius:10px;padding:14px;margin-bottom:12px;overflow-x:auto}
+h2{font-size:1.05rem;margin:0 0 8px}input,select,textarea,button{font:inherit;width:100%;padding:10px;margin:4px 0;border:1px solid #bdd0d2;border-radius:8px}
+button{background:#0b5c63;color:#fff;border:0;cursor:pointer}.sm{width:auto;padding:5px 10px}.red{background:#b23b3b}
+table{width:100%;border-collapse:collapse;font-size:.9rem}td,th{padding:6px;border-bottom:1px solid #e1eaeb;text-align:left}
+progress{width:100%;height:14px;accent-color:#d98a00}.live{border:2px solid #d98a00}#map{height:380px}#msg{position:fixed;bottom:12px;left:12px;right:12px;background:#14282b;color:#fff;padding:12px;border-radius:8px;z-index:999}
+@media(min-width:800px){.cols{display:grid;grid-template-columns:1fr 1fr;gap:12px}}@media print{header,button,#map,form{display:none}}
+:root{--p:#6d28d9;--a:#db2777;--bg:#f5f3ff}
+body{background:var(--bg)}header{background:linear-gradient(100deg,var(--p),var(--a))}#logo{width:36px;height:36px;object-fit:contain;border-radius:8px;background:#fff;vertical-align:middle}
+button{background:linear-gradient(100deg,var(--p),var(--a))}.red{background:#dc2626}section{border-top:5px solid var(--p);box-shadow:0 3px 12px #0001}section:nth-of-type(even){border-top-color:var(--a)}
+h2{color:var(--p)}th{background:var(--p);color:#fff}.badge{color:#fff;padding:2px 8px;border-radius:99px;white-space:nowrap}progress{accent-color:var(--a)}
+.kpis{display:flex;gap:10px;flex-wrap:wrap;margin-bottom:12px}.kpis div{flex:1;min-width:140px;color:#fff;padding:14px;border-radius:12px;background:#0f766e}.kpis div:nth-child(2){background:#c2410c}.kpis div:nth-child(3){background:#1d4ed8}.kpis b{display:block;font-size:1.7rem}
+input[type=color]{height:44px;padding:2px}input[type=checkbox]{width:auto}
+#report{display:none}@media print{@page{size:landscape}body.rep #nav,body.rep #pg,body.rep header,body.rep #app>*{display:none}body.rep #app>#report{display:block}}
+:root{--s:#db2777;--sf:#fff;--t:#14282b;--bd:#bdd0d2}[hidden]{display:none!important}
+body[data-theme=dark]{--bg:#0f172a;--sf:#1e293b;--t:#e5e7eb;--bd:#475569}
+body{color:var(--t)}header{background:linear-gradient(100deg,var(--p),var(--s))}button{background:linear-gradient(100deg,var(--p),var(--s))}header button{background:#fff3;border:1px solid #fff8}
+section{background:var(--sf)}input,select,textarea{background:var(--sf);color:var(--t);border-color:var(--bd)}td,th{border-color:var(--bd)}h1{font-size:1.3rem;margin:6px 4px;color:var(--p)}progress{accent-color:var(--a)}
+#shell{display:flex;max-width:1400px;margin:auto}#shell main{flex:1;min-width:0}
+#nav{width:230px;flex:none;padding:12px;background:var(--sf);min-height:calc(100vh - 60px);border-right:1px solid var(--bd)}.tg{font-size:.8rem;opacity:.7;margin-bottom:8px}
+#nav a{display:block;padding:10px 12px;border-radius:8px;color:var(--t);margin-bottom:3px;cursor:pointer}#nav a.on{background:linear-gradient(100deg,var(--p),var(--s));color:#fff}
+@media(max-width:800px){#shell{display:block}#nav{width:auto;min-height:0;display:flex;overflow-x:auto;gap:4px;position:sticky;top:0;z-index:5;border:0}#nav a{white-space:nowrap;margin:0}.tg{display:none}}
+</style></head><body><header><b><img id="logo" src="icon-192.png" alt="লোগো"> <span id="title">ফিল্ড ভিজিট মনিটর</span></b><span><button class="sm" id="lg"></button> <button class="sm" id="th">☾</button> <span id="who"></span></span></header><div id="shell"><nav id="nav" hidden></nav><main><h1 id="pg"></h1><div id="app"></div></main></div><div id="msg" hidden></div>
+<script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script><script src="core.js"></script><script src="exec.js"></script><script src="admin.js"></script><script src="settings.js"></script><script src="https://cdn.jsdelivr.net/npm/xlsx@0.18.5/dist/xlsx.full.min.js"></script><script src="manage.js"></script><script src="admin2.js"></script><script src="shell.js"></script><script>start()</script></body></html>
